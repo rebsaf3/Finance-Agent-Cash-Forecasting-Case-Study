@@ -1,14 +1,18 @@
 {
+  "schema_version": "1.0",
+  "policy_version": "demo-policy-1",
   "run_id": "run_002_forecast_needs_selection",
   "status": "needs_selection",
   "missing_selection": [
     "workbook",
     "forecast_horizon"
   ],
-  "message": "Selection required before forecast can run. No values were calculated.",
+  "gaps": [],
+  "warnings": [],
+  "forecast": [],
   "audit": {
-    "approved_sources_only": true,
-    "no_invention": true,
-    "blocked_before_calculation": true
-  }
+    "calculation_performed": false,
+    "source_ids": []
+  },
+  "message": "Select the listed fields before execution. No values were calculated."
 }

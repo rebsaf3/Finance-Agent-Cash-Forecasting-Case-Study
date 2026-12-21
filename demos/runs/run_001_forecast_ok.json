@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "demo-policy-1",
+  "run_id": "run_001_forecast_ok",
+  "status": "completed",
+  "missing_selection": [],
+  "gaps": [],
+  "warnings": [],
+  "forecast": [
+    {
+      "date": "2026-02-09",
+      "beginning_balance": "100000.00",
+      "inflows": "20000.00",
+      "outflows": "15000.00",
+      "net_change": "5000.00",
+      "ending_balance": "105000.00",
+      "classification": "forecast",
+      "transaction_ids": [
+        "txn_001",
+        "txn_002"
+      ],
+      "source_ids": [
+        "synthetic_snapshot_001"
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "beginning_balance": "105000.00",
+      "inflows": "0.00",
+      "outflows": "30000.00",
+      "net_change": "-30000.00",
+      "ending_balance": "75000.00",
+      "classification": "forecast",
+      "transaction_ids": [
+        "txn_003"
+      ],
+      "source_ids": [
+        "synthetic_snapshot_001"
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "beginning_balance": "75000.00",
+      "inflows": "40000.00",
+      "outflows": "5000.00",
+      "net_change": "35000.00",
+      "ending_balance": "110000.00",
+      "classification": "forecast",
+      "transaction_ids": [
+        "txn_004",
+        "txn_005"
+      ],
+      "source_ids": [
+        "synthetic_snapshot_001"
+      ]
+    }
+  ],
+  "audit": {
+    "calculation_performed": true,
+    "source_ids": [
+      "synthetic_snapshot_001"
+    ]
+  },
+  "selection": {
+    "workbook": "Treasury_Cash_Forecast_Template",
+    "forecast_horizon": {
+      "start": "2026-02-09",
+      "end": "2026-02-11"
+    },
+    "entity": "Demo_Entity",
+    "currency": "USD"
+  },
+  "as_of": "2026-02-08T18:00:00Z",
+  "summary": {
+    "lowest_balance": "75000.00",
+    "lowest_balance_date": "2026-02-10",
+    "closing_balance": "110000.00",
+    "currency": "USD",
+    "confidence_note": "Synthetic scheduled amounts; timing assumptions are not probability estimates."
+  }
+}

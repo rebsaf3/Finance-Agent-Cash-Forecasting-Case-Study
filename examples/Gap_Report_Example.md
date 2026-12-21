@@ -1,16 +1,25 @@
-# Gap Report Example
-Missing inputs
-Opening balance missing for the forecast start date
+# Gap report example
 
-Stale inputs
-Actuals last updated older than expected cadence
+**Synthetic demonstration · run_004_missing_opening · demo-policy-1**
 
-Outliers
-Outflow exceeds threshold vs recent average
+| Item | Result |
+| --- | --- |
+| Status | `blocked_validation` |
+| Selected scope | Demo_Entity / USD / Treasury_Cash_Forecast_Template |
+| Horizon | 2026-02-09 through 2026-02-11 |
+| Gap code | `missing_opening_balance` |
+| Finding | No opening balance record was supplied |
+| Impact | Beginning and ending cash cannot be calculated reliably |
+| Calculation performed | No; forecast output is empty |
+| Minimum recovery | Supply an approved opening balance dated 2026-02-09 with a cataloged source reference |
+| Owner in a live workflow | Treasury source owner |
 
-Impact
-Forecast cannot be produced without opening balance.
-Request the latest opening balance source or select the correct workbook and date range.
+The source snapshot and schedules do not substitute for opening cash. No partial balance forecast, invented zero, or stale prior balance is used. Correct the source snapshot and submit a new run; no source update is performed by this demo.
 
-Minimum next action
-Provide opening balance or select the approved source record.
+Reproduce with:
+
+```console
+python -m finance_demo demos/scenarios/scenario_04_missing_opening.json
+```
+
+See the [input](../demos/scenarios/scenario_04_missing_opening.json) and [recorded gap result](../demos/runs/run_004_missing_opening.json). The separate [stale-source scenario](../demos/scenarios/scenario_05_stale_source.json) demonstrates `source_freshness`; the [large-transaction scenario](../demos/scenarios/scenario_06_outlier.json) demonstrates a review warning that permits calculation.

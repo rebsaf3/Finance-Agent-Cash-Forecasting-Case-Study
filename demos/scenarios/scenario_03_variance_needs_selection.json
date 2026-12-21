@@ -1,16 +1,7 @@
 {
-  "run_id": "run_003_variance_explain_needs_runs",
+  "run_id": "run_003_variance_needs_selection",
   "intent": "explain_variance",
-  "required_selection": [
-    "baseline_run_id",
-    "comparison_run_id"
-  ],
   "selection": {},
-  "inputs": {
-    "notes": "Missing run ids should block until selected."
-  },
-  "constraints": {
-    "no_guessing": true
-  },
+  "inputs": {},
   "requested_output_format": "narrative"
 }

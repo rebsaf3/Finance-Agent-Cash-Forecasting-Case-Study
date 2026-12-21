@@ -1,0 +1,20 @@
+name: Defect report
+description: Report an incorrect calculation, contract behavior, or documentation problem.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Report sensitive disclosures through SECURITY.md.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include the command, synthetic scenario, Python version, and operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+      description: Include the relevant run status or calculation, using synthetic values.
+    validations:
+      required: true

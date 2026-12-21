@@ -1,0 +1,93 @@
+{
+  "run_id": "run_007_duplicate_transaction",
+  "intent": "generate_cash_forecast",
+  "as_of": "2026-02-08T18:00:00Z",
+  "selection": {
+    "workbook": "Treasury_Cash_Forecast_Template",
+    "forecast_horizon": {
+      "start": "2026-02-09",
+      "end": "2026-02-11"
+    },
+    "entity": "Demo_Entity",
+    "currency": "USD"
+  },
+  "inputs": {
+    "sources": [
+      {
+        "source_id": "synthetic_snapshot_001",
+        "approved": true,
+        "workbook": "Treasury_Cash_Forecast_Template",
+        "entity": "Demo_Entity",
+        "currency": "USD",
+        "updated_at": "2026-02-08T17:00:00Z"
+      }
+    ],
+    "opening_balance": {
+      "date": "2026-02-09",
+      "amount": "100000.00",
+      "source_id": "synthetic_snapshot_001"
+    },
+    "coverage_dates": [
+      "2026-02-09",
+      "2026-02-10",
+      "2026-02-11"
+    ],
+    "transactions": [
+      {
+        "id": "txn_001",
+        "date": "2026-02-09",
+        "direction": "inflow",
+        "amount": "20000.00",
+        "classification": "forecast",
+        "assumption": "Demo finance owner assumes settlement on the scheduled calendar date.",
+        "source_id": "synthetic_snapshot_001"
+      },
+      {
+        "id": "txn_002",
+        "date": "2026-02-09",
+        "direction": "outflow",
+        "amount": "15000.00",
+        "classification": "forecast",
+        "assumption": "Demo finance owner assumes settlement on the scheduled calendar date.",
+        "source_id": "synthetic_snapshot_001"
+      },
+      {
+        "id": "txn_003",
+        "date": "2026-02-10",
+        "direction": "outflow",
+        "amount": "30000.00",
+        "classification": "forecast",
+        "assumption": "Demo finance owner assumes settlement on the scheduled calendar date.",
+        "source_id": "synthetic_snapshot_001"
+      },
+      {
+        "id": "txn_004",
+        "date": "2026-02-11",
+        "direction": "inflow",
+        "amount": "40000.00",
+        "classification": "forecast",
+        "assumption": "Demo finance owner assumes settlement on the scheduled calendar date.",
+        "source_id": "synthetic_snapshot_001"
+      },
+      {
+        "id": "txn_005",
+        "date": "2026-02-11",
+        "direction": "outflow",
+        "amount": "5000.00",
+        "classification": "forecast",
+        "assumption": "Demo finance owner assumes settlement on the scheduled calendar date.",
+        "source_id": "synthetic_snapshot_001"
+      },
+      {
+        "id": "txn_001",
+        "date": "2026-02-09",
+        "direction": "inflow",
+        "amount": "20000.00",
+        "classification": "forecast",
+        "assumption": "Demo finance owner assumes settlement on the scheduled calendar date.",
+        "source_id": "synthetic_snapshot_001"
+      }
+    ]
+  },
+  "requested_output_format": "table_and_summary"
+}

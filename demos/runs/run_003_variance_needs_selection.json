@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "demo-policy-1",
+  "run_id": "run_003_variance_needs_selection",
+  "status": "needs_selection",
+  "missing_selection": [
+    "baseline_run_id",
+    "comparison_run_id"
+  ],
+  "gaps": [],
+  "warnings": [],
+  "forecast": [],
+  "audit": {
+    "calculation_performed": false,
+    "source_ids": []
+  },
+  "message": "Select the listed fields before execution. No values were calculated."
+}

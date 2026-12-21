@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "demo-policy-1",
+  "run_id": "run_007_duplicate_transaction",
+  "status": "blocked_validation",
+  "missing_selection": [],
+  "gaps": [
+    {
+      "code": "duplicate_or_invalid_id",
+      "message": "Transaction IDs must be nonempty and unique."
+    }
+  ],
+  "warnings": [],
+  "forecast": [],
+  "audit": {
+    "calculation_performed": false,
+    "source_ids": [
+      "synthetic_snapshot_001"
+    ]
+  },
+  "selection": {
+    "workbook": "Treasury_Cash_Forecast_Template",
+    "forecast_horizon": {
+      "start": "2026-02-09",
+      "end": "2026-02-11"
+    },
+    "entity": "Demo_Entity",
+    "currency": "USD"
+  },
+  "as_of": "2026-02-08T18:00:00Z",
+  "message": "Resolve the reported gaps and submit a new snapshot. No values were calculated."
+}

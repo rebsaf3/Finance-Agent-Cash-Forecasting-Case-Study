@@ -1,147 +1,100 @@
-# Finance Agent Case Study: Cash Forecasting and Treasury Operations
+# Finance Agent: Cash Forecasting and Treasury Operations
 
-A governed reference pattern for using an AI-assisted Finance Agent to support cash forecasting with approved inputs, explicit validation, and auditable outputs.
+**A portfolio case study in governed business automation, with an executable cash-forecast demo.**
 
-This repository is written for treasury teams, FP&A professionals, finance leaders, business partners, and builders who need faster analysis without losing control of assumptions or source data.
+By [Rebel Saffold](https://github.com/rebsaf3). This project connects finance workflow design, agent guardrails, deterministic calculations, and operational evidence. It shows how an assistant can turn a business request into a reviewable cash forecast while making missing inputs and uncertain assumptions visible.
 
-> **Project status:** Public reference case study; sanitized and illustrative
+**Project status:** public reference case study and offline Python demo. All financial values, entities, sources, and runs are synthetic. No customer deployment, measured business outcome, or production certification is claimed.
 
 ## At a glance
 
-| | |
-|---|---|
-| **Who is this for?** | Treasury, FP&A, finance operations, finance leadership, and automation builders |
-| **What does it do?** | Validates approved inputs, produces a cash forecast, explains variance drivers, and records the run evidence |
-| **What will I find here?** | Design documentation, scenarios, illustrative outputs, tests, and governance assets |
-| **Can I use it directly?** | No; use it as a reference pattern with your own finance-owned sources and assumptions |
-| **Main technologies** | Finance data sources, spreadsheets or lists, workflow automation, and agent-assisted analysis |
+| Question | Answer |
+| --- | --- |
+| Who is this for? | Treasury, FP&A, finance operations, finance leaders, and automation builders |
+| What can I run? | An offline Python demo that validates synthetic inputs and calculates a cash forecast |
+| What evidence is included? | Eight scenario/run pairs, behavioral tests, worked outputs, and governance documentation |
+| Can I connect it to live finance systems? | A production integration needs organization-owned sources, permissions, assumptions, and review controls |
 
-## Why this project exists
+## Start here
 
-Cash forecasting is only useful when people can understand where the numbers came from, which values are actual versus forecast, and what remains uncertain.
+- **Business readers:** [executive summary](docs/01_Executive_Summary.md), [worked forecast](examples/Forecast_Output_Example.md), and [gap report](examples/Gap_Report_Example.md).
+- **Builders:** [architecture and integration design](docs/11_Architecture_And_Integration.md), [input contract](docs/04_Data_Sources_And_Field_Map.md), and [reference implementation](finance_demo/forecast.py).
+- **Reviewers:** [test pack](tests/Test_Pack.md), [recorded runs](docs/08_Scenarios_And_Run_Logs.md), and [repository review](governance/Repository_Review.md).
 
-A Finance Agent can reduce manual effort, but it must not invent a missing balance, silently change an assumption, or take targeted action without knowing the exact entity, account, workbook, or date range.
+## Run it locally
 
-This case study demonstrates a controlled approach: validate inputs first, calculate deterministically, label estimates clearly, explain changes using evidence, and stop with a gap report when the required information is not reliable.
+Requires Python 3.12 or newer. The demo uses only the Python standard library: no package installation, API keys, external services, or financial accounts are needed. Run these commands from the repository root on Windows, macOS, or Linux:
 
-## What this project does
+```console
+python -m finance_demo demos/scenarios/scenario_01_forecast_ok.json
+python -m finance_demo demos/scenarios/scenario_02_forecast_needs_selection.json
+python scripts/check_repository.py
+python -m unittest discover -s tests -p "test_*.py" -v
+```
 
-- Retrieves approved finance inputs from designated sources.
-- Validates missing, stale, duplicate, inconsistent, or outlier data.
-- Produces a consistent forecast with actual-versus-forecast labels.
-- Explains variance drivers using source-grounded evidence.
-- Requires selection and disambiguation for targeted scopes.
-- Produces a structured run log for review and audit.
+Use `python3` instead of `python` if that is your Python 3 command. Each demo command prints JSON to standard output. The second command returns `needs_selection` without calculating values. To save a run, redirect standard output to a new file outside the checked-in `demos/runs` evidence set.
 
-## What this project does not do
+## A forecast you can verify
 
-- It does not fabricate numbers or hide missing inputs.
-- It does not override finance-owned assumptions without explicit instruction.
-- It does not execute payments, move money, or perform bank actions.
-- It does not change source data without explicit authorization and a confirmed target.
-- It does not provide tax, legal, or investment advice.
+The complete-input scenario starts with synthetic opening cash of **USD 100,000.00**. Calendar dates are inclusive; each date has an explicit coverage attestation.
 
-## Who should use this
+| Date | Beginning cash | Inflows | Outflows | Ending cash | Classification |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2026-02-09 | 100,000.00 | 20,000.00 | 15,000.00 | 105,000.00 | Forecast |
+| 2026-02-10 | 105,000.00 | 0.00 | 30,000.00 | 75,000.00 | Forecast |
+| 2026-02-11 | 75,000.00 | 40,000.00 | 5,000.00 | 110,000.00 | Forecast |
 
-This case study may be useful if you are:
+Lowest projected cash is **USD 75,000.00 on February 10**. Amounts use decimal strings and exact decimal arithmetic. The [recorded output](demos/runs/run_001_forecast_ok.json) includes transaction references, source references, warnings, and the policy version.
 
-- Reviewing finance-agent opportunities.
-- Designing a cash forecasting workflow.
-- Establishing controls for AI-assisted financial analysis.
-- Building a testable, auditable operating model for finance automation.
+## What this project demonstrates
 
-It is not a production forecasting system. Your organization must provide the authoritative sources, ownership model, business calendars, assumptions, permissions, and review process.
+| Capability | Evidence |
+| --- | --- |
+| Business analysis and scope definition | [Problem, risks, and controls](docs/02_Problem_And_Risks.md) |
+| Agent governance and explicit selection | [Validation rules](docs/06_Validation_Rules_And_Gap_Report.md) and enforced selection gates |
+| Data contracts and financial correctness | Scoped source snapshots, decimal cash waterfall, and [field map](examples/Data_Source_Field_Map_Template.md) |
+| Reliable workflow design | Defined stop states, structured gap reports, and [operating runbook](docs/10_Operations_And_Change_Control.md) |
+| Evaluation and traceability | Eight scenario/run pairs, behavioral tests, and CI configuration |
+| Microsoft business automation design | [Copilot Studio / Power Automate adapter boundaries](docs/11_Architecture_And_Integration.md) |
 
-## Quick start
+The Microsoft integration is a documented design. No deployable Copilot Studio agent, Power Automate solution export, live connector, LLM prompt runtime, or banking integration is included. Variance analysis has a selection-gate example and a design specification; numerical variance calculation is outside this demo.
 
-Use the two-minute proof path:
+## Control flow
 
-1. Read the [executive summary](docs/01_Executive_Summary.md).
-2. Review the [data sources and field map](docs/04_Data_Sources_And_Field_Map.md).
-3. Read the [validation rules and gap-report design](docs/06_Validation_Rules_And_Gap_Report.md).
-4. Open the [selection scenario](demos/scenarios/scenario_02_forecast_needs_selection.json).
-5. Review the [recorded runs](demos/runs/).
-6. Read the [test pack](tests/Test_Pack.md).
+```mermaid
+flowchart LR
+    A[Business request] --> B{Scope selected?}
+    B -->|No| C[needs_selection]
+    B -->|Yes| D[Validate source snapshot]
+    D -->|Blocking gap| E[blocked_validation]
+    D -->|Valid| F[Deterministic cash waterfall]
+    F --> G[Forecast, warnings, and run evidence]
+    G --> H[Human finance review]
+```
 
-## How it works
+The demo supports one synthetic entity, USD, and 1–31 calendar days. Source snapshots must be no more than 24 hours old relative to the supplied `as_of` timestamp. Missing opening balances, unapproved sources, scope mismatches, duplicates, and uncovered dates stop calculation. Large transactions and negative balances remain visible as warnings.
 
-1. The user requests a forecast, a comparison, or an explanation of a variance.
-2. The agent confirms the forecast horizon and any required entity, account, workbook, or calendar selection.
-3. It retrieves approved balances, actuals, scheduled inflows, scheduled outflows, and other permitted inputs.
-4. It validates completeness, freshness, consistency, and outliers.
-5. If validation fails, it returns a gap report instead of silently filling the missing information.
-6. It calculates and formats the forecast with clear actual-versus-forecast labels.
-7. It explains variance drivers and records the inputs and assumptions used.
+## Repository guide
 
-## Example
+| Path | Contents |
+| --- | --- |
+| [docs](docs/01_Executive_Summary.md) | Ten-part case study, architecture, and design decisions |
+| [finance_demo](finance_demo/forecast.py) | Offline validation and cash-forecast reference code |
+| [demos/scenarios](demos/scenarios/scenario_01_forecast_ok.json) | Synthetic requests covering success and failure paths |
+| [demos/runs](demos/runs/run_001_forecast_ok.json) | Reproducible expected outputs |
+| [examples](examples/Forecast_Output_Example.md) | Completed forecast, gap report, and source field map |
+| [tests](tests/Test_Pack.md) | Automated behavior checks and human evaluation rubric |
+| [governance](governance/Change_Control.md) | Change process, review findings, and change log |
+| [redaction](redaction/Public_Redaction_Checklist.md) | Public-release data review checklist |
 
-The following values are fictional and demonstrate the output shape only.
+## Limitations and reuse
 
-| Date | Beginning balance | Inflows | Outflows | Ending balance | Status |
-|---|---:|---:|---:|---:|---|
-| 2025-01-06 | 1,000,000 | 150,000 | 200,000 | 950,000 | Forecast |
-| 2025-01-07 | 950,000 | 75,000 | 120,000 | 905,000 | Forecast |
+Approval flags and coverage declarations in local JSON are trusted demo inputs, not authentication or independent reconciliation. A production adapter must enforce access, source approval, snapshot completeness, and retention outside model-generated content. Source references enable review but do not provide tamper-evident audit storage. See [design decisions and limitations](docs/12_Design_Decisions_And_Limitations.md).
 
-A user who asks for “the cash forecast” when multiple entities and workbooks are available should be asked to select the required entity, account scope, workbook, or date range before a targeted result is produced.
+No money movement or source updates are implemented. This is a software design demonstration, not financial advice. Finance owners remain responsible for assumptions and use of results.
 
-The workflow preserves the difference between a useful answer and an answer that is merely plausible. Every reported number should be traceable to an approved input or an explicitly identified assumption.
+When adapting the pattern, establish source ownership, explicit scope, approved assumptions, validation thresholds, and a reviewable output contract. The [field map](examples/Data_Source_Field_Map_Template.md), [forecast policy](docs/05_Forecast_Method_And_Assumptions.md), and [integration design](docs/11_Architecture_And_Integration.md) identify what must be configured and independently verified.
 
-## Repository contents
+Related public work: [Agent Guardrails Kit](https://github.com/rebsaf3/Agent-Guardrails-Kit), [Power Automate Pattern Library](https://github.com/rebsaf3/Power-Automate-Pattern-Library), [Iron Legion governance case study](https://github.com/rebsaf3/CoPilot-IronLegion-MultiAgent-Case-Study), [HR Inbox Reply Drafting case study](https://github.com/rebsaf3/HR-Inbox-Reply-Drafting-Automation-Case-Study), and [HR Email Inbox Agent solution](https://github.com/rebsaf3/hr-email-inbox-agent-power-automate-solution).
 
-| Location | Description |
-|---|---|
-| [docs/](docs/) | Case study narrative, source map, validation rules, and operating guidance |
-| [demos/scenarios/](demos/scenarios/) | Sanitized scenarios showing expected behavior |
-| [demos/runs/](demos/runs/) | Recorded run evidence for review |
-| [examples/](examples/) | Illustrative forecast and variance outputs |
-| [tests/](tests/) | Test pack, scoring rubric, and automatic fail conditions |
-| [governance/](governance/) | Change-control and change-log documentation |
-| [redaction/](redaction/) | Public-repository safety checklist |
-
-## Configuration and customization
-
-| Area | What to configure | Important constraint |
-|---|---|---|
-| Source ownership | Which systems and people own each input | Do not treat an unowned source as authoritative |
-| Forecast scope | Entity, account, workbook, date range, and calendar | Require selection when more than one target matches |
-| Assumptions | Permitted estimates and approval rules | Label estimates; never present them as actuals |
-| Validation | Freshness, completeness, consistency, and outlier rules | Stop or report gaps when validation fails |
-| Output | Forecast table, confidence notes, and run log | Make inputs and assumptions reviewable |
-
-## Safety, privacy, and limitations
-
-- All examples are sanitized and illustrative; they are not real financial data.
-- Do not include bank details, account numbers, credentials, private URLs, or proprietary financials.
-- Do not use the pattern to execute payments, move money, or perform bank actions.
-- Require finance-owner review for assumptions, exceptions, and consequential decisions.
-- Validate every forecast against the organization's authoritative sources before use.
-
-## Testing and evaluation
-
-The [test pack](tests/Test_Pack.md) should verify missing and stale input handling, actual-versus-forecast labeling, selection behavior, deterministic calculations, traceability to approved inputs, accurate variance explanations, and automatic failure when numbers are invented or targeted work proceeds without selection.
-
-## Current status and roadmap
-
-### Current status
-
-This is a sanitized reference case study. It demonstrates a governed operating model and evaluation approach; it is not a plug-in forecasting product.
-
-### Planned improvements
-
-- Add more complete end-to-end sample runs.
-- Add scenario coverage for late actuals, timing changes, and one-time adjustments.
-- Add guidance for measuring forecast completeness and review effort.
-
-## Related projects and resources
-
-- [Agent Guardrails Kit](https://github.com/rebsaf3/Agent-Guardrails-Kit) — Reusable standards for safe and auditable business agents.
-- [HR Inbox Reply Drafting Automation Case Study](https://github.com/rebsaf3/HR-Inbox-Reply-Drafting-Automation-Case-Study) — Applies a similar control model to HR operations.
-- [HR Email Inbox Agent Power Automate Solution](https://github.com/rebsaf3/hr-email-inbox-agent-power-automate-solution) — Reference implementation structure.
-
-## Support and contribution
-
-For questions or suggestions, open an [issue](https://github.com/rebsaf3/Finance-Agent-Cash-Forecasting-Case-Study/issues) with the scenario, expected behavior, and observed behavior.
-
-## License
-
-Finance Agent Cash Forecasting Case Study is licensed under the [MIT License](LICENSE).
+Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md). See [SECURITY.md](SECURITY.md) for sensitive reports and [LICENSE](LICENSE) for the MIT license.

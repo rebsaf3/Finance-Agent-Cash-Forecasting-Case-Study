@@ -1,0 +1,17 @@
+name: Improvement proposal
+description: Propose a scoped improvement to the case study or reference demo.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and audience
+      description: What should a reader or builder be able to understand or verify?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and evidence
+      description: Identify affected documents, scenarios, and acceptance checks.
+    validations:
+      required: true
