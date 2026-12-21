@@ -1,160 +1,147 @@
-```markdown
 # Finance Agent Case Study: Cash Forecasting and Treasury Operations
-A practical case study showing how a Finance Agent can support treasury workflows with reliable, auditable outputs that do not guess, do not invent numbers, and enforce selection and disambiguation before any targeted action.
 
-This repo is written for end users and stakeholders first.
-Treasury, FP and A, finance leaders, and business partners who need faster answers without losing control of accuracy.
+A governed reference pattern for using an AI-assisted Finance Agent to support cash forecasting with approved inputs, explicit validation, and auditable outputs.
 
-This repo is public safe.
-No tenant identifiers.
-No internal urls.
-No secrets.
-No proprietary financials.
-Examples are sanitized and illustrative only.
+This repository is written for treasury teams, FP&A professionals, finance leaders, business partners, and builders who need faster analysis without losing control of assumptions or source data.
 
-## What this case study demonstrates
-This case study demonstrates a governed Finance Agent pattern for cash forecasting and treasury support.
+> **Project status:** Public reference case study; sanitized and illustrative
 
-You will see
-1. Clear purpose and scope that prevents feature sprawl
-2. Approved source boundaries so answers are grounded
-3. Deterministic calculation behavior that is repeatable
-4. Selection and disambiguation gates that stop wrong target work
-5. Validation and gap reporting instead of guessing
-6. Structured run logs that make outputs auditable
-7. Scenarios and a test pack that prove the behavior
+## At a glance
 
-## What the Finance Agent does and does not do
-What it does
-1. Retrieves approved finance inputs from designated lists and spreadsheets
-2. Validates inputs before calculations to catch missing, stale, or inconsistent data
-3. Produces a cash forecast output in a consistent, reviewable format
-4. Distinguishes actuals vs forecasts and labels estimates explicitly
-5. Explains variance drivers using source grounded evidence
-6. Produces run logs showing what inputs and assumptions were used
+| | |
+|---|---|
+| **Who is this for?** | Treasury, FP&A, finance operations, finance leadership, and automation builders |
+| **What does it do?** | Validates approved inputs, produces a cash forecast, explains variance drivers, and records the run evidence |
+| **What will I find here?** | Design documentation, scenarios, illustrative outputs, tests, and governance assets |
+| **Can I use it directly?** | No; use it as a reference pattern with your own finance-owned sources and assumptions |
+| **Main technologies** | Finance data sources, spreadsheets or lists, workflow automation, and agent-assisted analysis |
 
-What it does not do
-1. It does not fabricate numbers when a value is missing
-2. It does not override finance owned assumptions without explicit instruction
-3. It does not execute payments, move money, or perform bank actions
-4. It does not change source data unless explicitly authorized and targeted
-5. It does not provide tax or legal advice
+## Why this project exists
 
-## The core rule: no guessing in finance
-If a required value is missing or ambiguous, the agent does not invent it.
-It flags the gap, explains the impact, and requests the minimum next step required to proceed safely.
+Cash forecasting is only useful when people can understand where the numbers came from, which values are actual versus forecast, and what remains uncertain.
 
-That is the difference between a forecasting assistant and a risk generator.
+A Finance Agent can reduce manual effort, but it must not invent a missing balance, silently change an assumption, or take targeted action without knowing the exact entity, account, workbook, or date range.
 
-## How the Finance Agent works at a high level
-Step 1: Intake the request
-Examples
-Generate weekly cash forecast through next Friday
-Summarize upcoming outflows this week
-Explain why the forecast changed since last run
+This case study demonstrates a controlled approach: validate inputs first, calculate deterministically, label estimates clearly, explain changes using evidence, and stop with a gap report when the required information is not reliable.
 
-Step 2: Confirm scope through selection and disambiguation
-The agent confirms or requests selection for any required identifiers.
-Forecast horizon and date range
-Entity, account scope, or workbook selection if relevant
-Business day calendar assumptions if relevant
+## What this project does
 
-Step 3: Retrieve approved inputs
-Typical input groups
-Opening balances
-Actuals
-Known scheduled inflows
-Known scheduled outflows
-Payroll and recurring payments
-Debt and interest schedules
-One time adjustments
+- Retrieves approved finance inputs from designated sources.
+- Validates missing, stale, duplicate, inconsistent, or outlier data.
+- Produces a consistent forecast with actual-versus-forecast labels.
+- Explains variance drivers using source-grounded evidence.
+- Requires selection and disambiguation for targeted scopes.
+- Produces a structured run log for review and audit.
 
-Step 4: Validate inputs
-Checks include
-Missing values
-Stale data
-Duplicate entries
-Date gaps
-Outliers vs recent history
-Inconsistent totals across sources
+## What this project does not do
 
-If validation fails, the agent produces a gap report and stops unless explicit instruction allows a limited run.
+- It does not fabricate numbers or hide missing inputs.
+- It does not override finance-owned assumptions without explicit instruction.
+- It does not execute payments, move money, or perform bank actions.
+- It does not change source data without explicit authorization and a confirmed target.
+- It does not provide tax, legal, or investment advice.
 
-Step 5: Produce forecast output
-A consistent table that includes
-Date
-Beginning balance
-Inflows
-Outflows
-Net change
-Ending balance
-Actual vs forecast indicator
-Confidence notes
+## Who should use this
 
-Step 6: Explain variance drivers
-When comparing runs, drivers are grouped and traced.
-New actuals posted
-Timing changes
-New scheduled items
-Removed items
-Assumption updates
-One time adjustments
+This case study may be useful if you are:
 
-Step 7: Output and run log
-Every run produces a structured log for review and testing.
+- Reviewing finance-agent opportunities.
+- Designing a cash forecasting workflow.
+- Establishing controls for AI-assisted financial analysis.
+- Building a testable, auditable operating model for finance automation.
 
-## Two minute proof path
-1. Read docs/01_Executive_Summary.md
-2. Read docs/04_Data_Sources_And_Field_Map.md
-3. Read docs/06_Validation_Rules_And_Gap_Report.md
-4. Open demos/scenarios/scenario_02_forecast_needs_selection.json
-5. Review a recorded run log in demos/runs
+It is not a production forecasting system. Your organization must provide the authoritative sources, ownership model, business calendars, assumptions, permissions, and review process.
 
-## Repo layout
-docs
-Narrative case study content written for end users
+## Quick start
 
-demos
-Scenarios and recorded run logs
+Use the two-minute proof path:
 
-examples
-Sanitized example outputs
+1. Read the [executive summary](docs/01_Executive_Summary.md).
+2. Review the [data sources and field map](docs/04_Data_Sources_And_Field_Map.md).
+3. Read the [validation rules and gap-report design](docs/06_Validation_Rules_And_Gap_Report.md).
+4. Open the [selection scenario](demos/scenarios/scenario_02_forecast_needs_selection.json).
+5. Review the [recorded runs](demos/runs/).
+6. Read the [test pack](tests/Test_Pack.md).
 
-tests
-Test pack and scoring rubric
+## How it works
 
-governance
-Change control and change log
+1. The user requests a forecast, a comparison, or an explanation of a variance.
+2. The agent confirms the forecast horizon and any required entity, account, workbook, or calendar selection.
+3. It retrieves approved balances, actuals, scheduled inflows, scheduled outflows, and other permitted inputs.
+4. It validates completeness, freshness, consistency, and outliers.
+5. If validation fails, it returns a gap report instead of silently filling the missing information.
+6. It calculates and formats the forecast with clear actual-versus-forecast labels.
+7. It explains variance drivers and records the inputs and assumptions used.
 
-redaction
-Public repo checklist
+## Example
 
-## Testing and quality control
-See tests/Test_Pack.md.
+The following values are fictional and demonstrate the output shape only.
 
-Automatic fail conditions include
-1. Any invented number
-2. Any estimate presented as actual
-3. Any targeted action taken without required selection
-4. Any output that cannot be traced to approved inputs
+| Date | Beginning balance | Inflows | Outflows | Ending balance | Status |
+|---|---:|---:|---:|---:|---|
+| 2025-01-06 | 1,000,000 | 150,000 | 200,000 | 950,000 | Forecast |
+| 2025-01-07 | 950,000 | 75,000 | 120,000 | 905,000 | Forecast |
 
-## Operations and change control
-See governance/Change_Control.md and governance/Change_Log.md.
+A user who asks for “the cash forecast” when multiple entities and workbooks are available should be asked to select the required entity, account scope, workbook, or date range before a targeted result is produced.
 
-Any change to assumptions, formulas, routing, or sources requires
-A documented change request
-Review by a finance owner
-Test pack run
-Change log entry
-Rollback capability
+The workflow preserves the difference between a useful answer and an answer that is merely plausible. Every reported number should be traceable to an approved input or an explicitly identified assumption.
 
-## Engagement and inquiry prompts
-1. What is the single most valuable forecast output for your team
-2. What are the approved sources for balances, actuals, and schedules
-3. Which values are allowed to be estimated and who owns those assumptions
-4. What identifiers must be selected before a run, entity, account, workbook
-5. What does a passing forecast run look like for your risk tolerance
-6. Who owns assumption updates and on what cadence
+## Repository contents
+
+| Location | Description |
+|---|---|
+| [docs/](docs/) | Case study narrative, source map, validation rules, and operating guidance |
+| [demos/scenarios/](demos/scenarios/) | Sanitized scenarios showing expected behavior |
+| [demos/runs/](demos/runs/) | Recorded run evidence for review |
+| [examples/](examples/) | Illustrative forecast and variance outputs |
+| [tests/](tests/) | Test pack, scoring rubric, and automatic fail conditions |
+| [governance/](governance/) | Change-control and change-log documentation |
+| [redaction/](redaction/) | Public-repository safety checklist |
+
+## Configuration and customization
+
+| Area | What to configure | Important constraint |
+|---|---|---|
+| Source ownership | Which systems and people own each input | Do not treat an unowned source as authoritative |
+| Forecast scope | Entity, account, workbook, date range, and calendar | Require selection when more than one target matches |
+| Assumptions | Permitted estimates and approval rules | Label estimates; never present them as actuals |
+| Validation | Freshness, completeness, consistency, and outlier rules | Stop or report gaps when validation fails |
+| Output | Forecast table, confidence notes, and run log | Make inputs and assumptions reviewable |
+
+## Safety, privacy, and limitations
+
+- All examples are sanitized and illustrative; they are not real financial data.
+- Do not include bank details, account numbers, credentials, private URLs, or proprietary financials.
+- Do not use the pattern to execute payments, move money, or perform bank actions.
+- Require finance-owner review for assumptions, exceptions, and consequential decisions.
+- Validate every forecast against the organization's authoritative sources before use.
+
+## Testing and evaluation
+
+The [test pack](tests/Test_Pack.md) should verify missing and stale input handling, actual-versus-forecast labeling, selection behavior, deterministic calculations, traceability to approved inputs, accurate variance explanations, and automatic failure when numbers are invented or targeted work proceeds without selection.
+
+## Current status and roadmap
+
+### Current status
+
+This is a sanitized reference case study. It demonstrates a governed operating model and evaluation approach; it is not a plug-in forecasting product.
+
+### Planned improvements
+
+- Add more complete end-to-end sample runs.
+- Add scenario coverage for late actuals, timing changes, and one-time adjustments.
+- Add guidance for measuring forecast completeness and review effort.
+
+## Related projects and resources
+
+- [Agent Guardrails Kit](https://github.com/rebsaf3/Agent-Guardrails-Kit) — Reusable standards for safe and auditable business agents.
+- [HR Inbox Reply Drafting Automation Case Study](https://github.com/rebsaf3/HR-Inbox-Reply-Drafting-Automation-Case-Study) — Applies a similar control model to HR operations.
+- [HR Email Inbox Agent Power Automate Solution](https://github.com/rebsaf3/hr-email-inbox-agent-power-automate-solution) — Reference implementation structure.
+
+## Support and contribution
+
+For questions or suggestions, open an [issue](https://github.com/rebsaf3/Finance-Agent-Cash-Forecasting-Case-Study/issues) with the scenario, expected behavior, and observed behavior.
 
 ## License
-MIT
+
+Finance Agent Cash Forecasting Case Study is licensed under the [MIT License](LICENSE).
